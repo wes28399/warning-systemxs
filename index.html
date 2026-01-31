@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Seguro</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      overflow: hidden;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .linha {
+      margin: 5px 0;
+      white-space: nowrap;
+    }
+
+    .erro {
+      color: red;
+      font-weight: bold;
+    }
+
+    .final {
+      color: #00ffff;
+      font-size: 22px;
+      margin-top: 30px;
+      display: none;
+    }
+
+    .piscar {
+      animation: pisca 1s infinite;
+    }
+
+    @keyframes pisca {
+      0% {opacity: 1;}
+      50% {opacity: 0;}
+      100% {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="terminal"></div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+
+    const linhas = [
+      "Iniciando protocolo de segurança...",
+      "Conectando ao servidor...",
+      "IP detectado: 192.168." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255),
+      "Localização aproximada: BR",
+      "Verificando arquivos do sistema...",
+      "Analisando histórico do navegador...",
+      "Detectando dispositivos conectados...",
+      "Webcam: DETECTADA",
+      "Microfone: DETECTADO",
+      "⚠️ ALERTA: Atividade suspeita encontrada",
+      "Extraindo dados...",
+      "Enviando pacotes...",
+      "ERRO CRÍTICO DE SEGURANÇA"
+    ];
+
+    let i = 0;
+
+    function escrever() {
+      if (i < linhas.length) {
+        const div = document.createElement("div");
+        div.className = "linha";
+        div.textContent = linhas[i];
+        terminal.appendChild(div);
+        i++;
+        window.scrollTo(0, document.body.scrollHeight);
+        setTimeout(escrever, 800);
+      } else {
+        mostrarFinal();
+      }
+    }
+
+    function mostrarFinal() {
+      const div = document.createElement("div");
+      div.className = "final piscar";
+      div.innerHTML = `
+        😂 CALMA! 😂<br><br>
+        Isso é só uma trollagem.<br>
+        Nenhum dado foi coletado.<br>
+        Nenhuma webcam foi acessada.<br><br>
+        Você caiu bonito 😈
+      `;
+      terminal.appendChild(div);
+      div.style.display = "block";
+    }
+
+    escrever();
+  </script>
+</body>
+</html>
